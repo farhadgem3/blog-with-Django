@@ -35,18 +35,45 @@
       {% include "includes/footer.html" %}
     </footer>
 
-  {% include "includes/refrences_footer.html" %}
+{% include "includes/refrences_footer.html" %}
 
-  </body>
-  <script type="text/javascript">
+</body>
+<script type="text/javascript">
 
 
-function redirectToLogin() {
-    var loginMessage = confirm('برای لایک کردن مقالات باید وارد حساب کاربری خود شوید. آیا می‌خواهید به صفحه ورود بروید؟');
-    if (loginMessage) {
-        window.location.href = "{% url 'account:login' %}?next=" + window.location.pathname;
+    function redirectToLogin() {
+        var loginMessage = confirm('برای لایک کردن مقالات باید وارد حساب کاربری خود شوید. آیا می‌خواهید به صفحه ورود بروید؟');
+        if (loginMessage) {
+            window.location.href = "{% url 'account:login' %}?next=" + window.location.pathname;
+        }
     }
-}
+
+    // وقتی دکمه ریپلای کلیک شود
+    document.querySelectorAll('.reply-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const commentId = this.getAttribute('data-comment-id');
+            const commentAuthor = this.closest('.right-content').querySelector('h4').childNodes[0].textContent.trim();
+            
+            // مقدار parent_id را تنظیم کنید
+            document.getElementById('parent_id').value = commentId;
+            
+            // فوکوس به textarea و اضافه کردن mention
+            const textarea = document.getElementById('message');
+            textarea.value = `@${commentAuthor} `;
+            textarea.focus();
+            
+            // اسکرول به فرم
+            document.getElementById('comment').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    
+    // هنگام ارسال فرم، اگر parent_id خالی بود، مقدار آن None می‌شود
+    document.getElementById('comment').addEventListener('submit', function() {
+        const parentId = document.getElementById('parent_id').value;
+        if (!parentId) {
+            document.getElementById('parent_id').value = '';
+        }
+    });
 </script>
 
 </html>

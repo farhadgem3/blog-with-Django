@@ -1,0 +1,21 @@
+.reply-btn {
+    background: none;
+    border: none;
+    color: #3a6ea5;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+    padding: 5px 10px;
+}
+
+.reply-btn:hover {
+    color: #1e4663;
+    text-decoration: underline;
+}
+
+.reply-item {
+    margin-left: 50px;
+    padding: 15px;
+    border-left: 2px solid #e0e0e0;
+    margin-top: 15px;
+}

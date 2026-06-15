@@ -34,24 +34,33 @@ class PostDetailView(DetailView):
     model = article
     template_name = 'post-details.html'
     context_object_name = 'article'
-    slug_field = 'slug' # نام فیلد در مدل
-    slug_url_kwarg = 'slug' # نام متغیر در urls.py
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
 
     def post(self, request, *args, **kwargs):
-        # این متد جایگزین if request.method == 'POST' است
-        self.object = self.get_object() # دریافت مقاله فعلی
+        self.object = self.get_object()
         context_text = request.POST.get('context')
+        parent_id = request.POST.get('parent_id')
         
-        if context_text:
-            Coment.objects.create(
-                context=context_text,
-                post=self.object,
-                authur=request.user
-            )
+        if context_text and request.user.is_authenticated:
+            comment_data = {
+                'context': context_text,
+                'post': self.object,
+                'authur': request.user
+            }
+            
+            # اگر parent_id وجود داشت و معتبر بود
+            if parent_id and parent_id.isdigit():
+                try:
+                    parent_comment = Coment.objects.get(id=parent_id, post=self.object)
+                    comment_data['parent'] = parent_comment
+                except Coment.DoesNotExist:
+                    pass  # اگر parent نامعتبر بود، کامنت معمولی ایجاد می‌شود
+            
+            Coment.objects.create(**comment_data)
         
-        # بعد از ارسال کامنت، صفحه را دوباره بارگذاری می‌کنیم
         return redirect('blog_app:detaile_page', slug=self.object.slug)
-
+    
     def get_context_data(self, **kwargs):
         user = self.request.user
         context= super().get_context_data(**kwargs)

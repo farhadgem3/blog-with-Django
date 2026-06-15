@@ -95,41 +95,55 @@ post detaile
                     </div>
                     <div class="content">
                       
-                        {% for comment in article.coments.all %}
+                      {% for comment in article.coments.all %}
                           {% if comment.parent == None %}
-                          <ul>
-                            <li>
-                              <div class="author-thumb">
-                                {% if comment.authur.profile.image.url %}
-                                  <img src="{{ comment.authur.profile.image.url }}" alt="">
-                                {% else %}
-                                  <image src="{% static 'train/img/prof.jpg' %}" alt="Default Profile Image">
-                                {% endif %}
-                              </div>
-                              <div class="right-content">
-                                <h4>{{ comment.authur }}<span>{{ comment.create_at }}</span></h4>
-                                <p>{{ comment.context }}</p>
-                              </div>
-                      
-                              {% for replay in comment.replies.all %}
-                                <li class="replied">
-                                  <div class="author-thumb">
-                                    {% if replay.authur.profile.image.url %}
-                                      <img src="{{ replay.authur.profile.image.url }}" alt="">
-                                    {% else %}
-                                      <image src="{% static 'blog_app/images/prof.jpg' %}" alt="Default Profile Image">
-                                    {% endif %}
-                                  </div>
-                                  <div class="right-content">
-                                    <h4>{{ replay.authur }}<span>{{ replay.create_at }}</span></h4>
-                                    <p>{{ replay.context }}</p>
-                                  </div>
-                                </li>
-                              {% endfor %}
-                            </li>
-                          </ul>
+                              <ul>
+                                  <li>
+                                      <div class="author-thumb">
+                                          {% if comment.authur.profile.image %}
+                                              <img src="{{ comment.authur.profile.image.url }}" alt="">
+                                          {% else %}
+                                              <img src="{% static 'train/img/prof.jpg' %}" alt="Default Profile Image">
+                                          {% endif %}
+                                      </div>
+                                      <div class="right-content">
+                                          <h4>{{ comment.authur }}<span>{{ comment.create_at|date:"Y-m-d H:i" }}</span></h4>
+                                          <p>{{ comment.context }}</p>
+                                          
+                                          {% if request.user.is_authenticated %}
+                                              <button class="reply-btn" data-comment-id="{{ comment.id }}">
+                                                  Reply
+                                              </button>
+                                          {% endif %}
+                                          
+                                          <!-- نمایش ریپلای‌ها -->
+                                          {% if comment.replies.all %}
+                                              <div class="replies">
+                                                  {% for reply in comment.replies.all %}
+                                                      <div class="reply-item">
+                                                          <div class="author-thumb">
+                                                              {% if reply.authur.profile.image %}
+                                                                  <img src="{{ reply.authur.profile.image.url }}" alt="">
+                                                              {% else %}
+                                                                  <img src="{% static 'blog_app/images/prof.jpg' %}" alt="">
+                                                              {% endif %}
+                                                          </div>
+                                                          <div class="right-content">
+                                                              <h4>{{ reply.authur }} 
+                                                                  <small>replied to {{ comment.authur }}</small>
+                                                                  <span>{{ reply.create_at|date:"Y-m-d H:i" }}</span>
+                                                              </h4>
+                                                              <p>{{ reply.context }}</p>
+                                                          </div>
+                                                      </div>
+                                                  {% endfor %}
+                                              </div>
+                                          {% endif %}
+                                      </div>
+                                  </li>
+                              </ul>
                           {% endif %}
-                        {% endfor %}
+                      {% endfor %}
                         
                       
                     </div>
@@ -143,20 +157,22 @@ post detaile
                       </div>
                       <div class="content">
                         <form id="comment" action="#" method="post">
-                          {% csrf_token %}
-                          <div class="row">
-                            <input type="test" name = "parent_id" value="" >
-                            <div class="col-lg-12">
-                              <fieldset>
-                                <textarea name="context" rows="6" id="message" placeholder="Type your comment" required=""></textarea>
-                              </fieldset>
+                            {% csrf_token %}
+                            <div class="row">
+                                <!-- فیلد مخفی برای parent_id -->
+                                <input type="hidden" name="parent_id" id="parent_id" value="">
+                                
+                                <div class="col-lg-12">
+                                    <fieldset>
+                                        <textarea name="context" rows="6" id="message" placeholder="Type your comment" required=""></textarea>
+                                    </fieldset>
+                                </div>
+                                <div class="col-lg-12">
+                                    <fieldset>
+                                        <button type="submit" id="form-submit" class="main-button">Submit</button>
+                                    </fieldset>
+                                </div>
                             </div>
-                            <div class="col-lg-12">
-                              <fieldset>
-                                <button type="submit" id="form-submit" class="main-button">Submit</button>
-                              </fieldset>
-                            </div>
-                          </div>
                         </form>
                       </div>
                     </div>
