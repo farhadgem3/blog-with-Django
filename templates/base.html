@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+  <head>
+
+  {% include "includes/refrences_header.html" %}
+
+  </head>
+
+  <body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+
+    <!-- Header -->
+    <header class="">
+        {% include "includes/header.html" %}
+    </header> 
+
+
+{% block context %}
+
+{%  endblock %}
+    
+    
+    <footer>
+      {% include "includes/footer.html" %}
+    </footer>
+
+  {% include "includes/refrences_footer.html" %}
+
+  </body>
+  <script type="text/javascript">
+
+
+function redirectToLogin() {
+    var loginMessage = confirm('برای لایک کردن مقالات باید وارد حساب کاربری خود شوید. آیا می‌خواهید به صفحه ورود بروید؟');
+    if (loginMessage) {
+        window.location.href = "{% url 'account:login' %}?next=" + window.location.pathname;
+    }
+}
+</script>
+
+</html>

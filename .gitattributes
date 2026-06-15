@@ -1,0 +1,9 @@
+# تنظیم خودکار بر اساس نوع فایل
+* text=auto
+
+# فایل‌های خاص را استثنا کنید
+*.svg binary
+*.css text
+*.js text
+*.html text
+*.scss text

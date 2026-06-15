@@ -39,7 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     #my_app
-    'account.apps.AccountConfig'
+    'account.apps.AccountConfig',
+    'blog_app.apps.BlogAppConfig',
+
+    'django_social_share'
 ]
 
 MIDDLEWARE = [
@@ -64,6 +67,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'context_processors.context_processors.recent_articles',
             ],
         },
     },
@@ -123,7 +127,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 STATIC_ROOT = BASE_DIR / "static"
 
 STATICFILES_DIRS = [
-    BASE_DIR / "assetes"
+    BASE_DIR / "assets"
 ]
 
 # Default primary key field type
