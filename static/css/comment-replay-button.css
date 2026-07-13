@@ -1,21 +1,80 @@
+/* styles.css یا در تمپلیت */
+.comments-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.comment-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.replies-list {
+    list-style: none;
+    padding-left: 50px;  /* تورفتگی برای نمایش سلسله مراتب */
+    margin-top: 15px;
+    border-left: 3px solid #e0e0e0;
+    padding-left: 30px;
+}
+
+.replies-list .comment-item {
+    background: #f5f5f5;
+    margin-bottom: 10px;
+    padding: 12px;
+}
+
+.replies-list .replies-list {
+    padding-left: 40px;
+    border-left-color: #d0d0d0;
+}
+
+.replies-list .replies-list .comment-item {
+    background: #f0f0f0;
+    border-left: 2px solid #c0c0c0;
+}
+
+/* دکمه ریپلای */
 .reply-btn {
     background: none;
-    border: none;
+    border: 1px solid #3a6ea5;
     color: #3a6ea5;
     cursor: pointer;
     font-size: 12px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
     margin-top: 10px;
-    padding: 5px 10px;
 }
 
 .reply-btn:hover {
-    color: #1e4663;
+    background: #3a6ea5;
+    color: white;
+}
+
+/* دکمه Cancel Reply */
+.cancel-reply {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.cancel-reply:hover {
     text-decoration: underline;
 }
 
-.reply-item {
-    margin-left: 50px;
-    padding: 15px;
-    border-left: 2px solid #e0e0e0;
-    margin-top: 15px;
+/* استایل برای reply-indicator */
+.reply-indicator {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #3a6ea5;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin-left: 10px;
 }

@@ -11,6 +11,7 @@ urlpatterns =[
     path('search',views.search , name='search'),
     path('contact',views.contactus , name='contact'),
     path('like/<slug:slug>/<int:pk>',views.Like , name='like'),
+    path('about/', views.AboutView.as_view(), name='about'),
 
 
 ]

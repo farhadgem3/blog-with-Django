@@ -3,7 +3,7 @@ from django.shortcuts import render , redirect , get_object_or_404
 from account.models import user , profile
 from django.urls import reverse 
 from django.core.paginator import Paginator
-from django.views.generic import ListView , DetailView
+from django.views.generic import ListView , DetailView , TemplateView
 from .models import article , categury , Coment , massage , like
 from .forms import ContactUs
 from django.contrib.auth.decorators import login_required
@@ -118,4 +118,7 @@ def Like(request, slug, pk):
         # لایک کردن
         like.objects.create(post_id=pk, user_id=request.user.id)
         return JsonResponse({"responce" : "liked"})
+    
+class AboutView(TemplateView):
+    template_name = "about.html"
 

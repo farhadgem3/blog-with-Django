@@ -54,6 +54,7 @@ class Coment(models.Model):
 
     def __str__(self):
         return self.context
+        
     
 
 class massage(models.Model):

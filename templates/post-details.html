@@ -43,7 +43,7 @@ post detaile
                       <ul class="post-info">
                         <li><a href="#">{{ article.author.get_full_name }}</a></li>
                         <li><a href="#">{{ article.published_date }}</a></li>
-                        <li><a href="#">10 Comments</a></li>
+                        <li><a href="#">{{ article.coments.count }} comments</a></li>
                       </ul>
                         <p>{{ article.content }}</p>
                       <div class="post-options">
@@ -88,67 +88,22 @@ post detaile
                     </div>
                   </div>
                 </div>
-                <div class="col-lg-12">
-                  <div class="sidebar-item comments">
-                    <div class="sidebar-heading">
-                      <h2>4 comments</h2>
-                    </div>
-                    <div class="content">
-                      
-                      {% for comment in article.coments.all %}
-                          {% if comment.parent == None %}
-                              <ul>
-                                  <li>
-                                      <div class="author-thumb">
-                                          {% if comment.authur.profile.image %}
-                                              <img src="{{ comment.authur.profile.image.url }}" alt="">
-                                          {% else %}
-                                              <img src="{% static 'train/img/prof.jpg' %}" alt="Default Profile Image">
-                                          {% endif %}
-                                      </div>
-                                      <div class="right-content">
-                                          <h4>{{ comment.authur }}<span>{{ comment.create_at|date:"Y-m-d H:i" }}</span></h4>
-                                          <p>{{ comment.context }}</p>
-                                          
-                                          {% if request.user.is_authenticated %}
-                                              <button class="reply-btn" data-comment-id="{{ comment.id }}">
-                                                  Reply
-                                              </button>
-                                          {% endif %}
-                                          
-                                          <!-- نمایش ریپلای‌ها -->
-                                          {% if comment.replies.all %}
-                                              <div class="replies">
-                                                  {% for reply in comment.replies.all %}
-                                                      <div class="reply-item">
-                                                          <div class="author-thumb">
-                                                              {% if reply.authur.profile.image %}
-                                                                  <img src="{{ reply.authur.profile.image.url }}" alt="">
-                                                              {% else %}
-                                                                  <img src="{% static 'blog_app/images/prof.jpg' %}" alt="">
-                                                              {% endif %}
-                                                          </div>
-                                                          <div class="right-content">
-                                                              <h4>{{ reply.authur }} 
-                                                                  <small>replied to {{ comment.authur }}</small>
-                                                                  <span>{{ reply.create_at|date:"Y-m-d H:i" }}</span>
-                                                              </h4>
-                                                              <p>{{ reply.context }}</p>
-                                                          </div>
-                                                      </div>
-                                                  {% endfor %}
-                                              </div>
-                                          {% endif %}
-                                      </div>
-                                  </li>
-                              </ul>
-                          {% endif %}
-                      {% endfor %}
-                        
-                      
+                  <div class="col-lg-12">
+                    <div class="sidebar-item comments">
+                        <div class="sidebar-heading">
+                            <h2>{{ article.coments.count }} comments</h2>
+                        </div>
+                        <div class="content">
+                            <ul class="comments-list">
+                                {% for comment in article.coments.all %}
+                                    {% if comment.parent == None %}
+                                        {% include 'includes/comment.html' with comment=comment %}
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
                     </div>
                   </div>
-                </div>
                 {% if request.user.is_authenticated %}
                   <div class="col-lg-12">
                     <div class="sidebar-item submit-comment">
@@ -156,20 +111,32 @@ post detaile
                         <h2>Your comment</h2>
                       </div>
                       <div class="content">
-                        <form id="comment" action="#" method="post">
+                        <form id="comment-form" action="#" method="post">
                             {% csrf_token %}
                             <div class="row">
-                                <!-- فیلد مخفی برای parent_id -->
                                 <input type="hidden" name="parent_id" id="parent_id" value="">
+                                
+                                <!-- نمایش وضعیت ریپلای -->
+                                <div class="col-lg-12">
+                                    <div id="reply-label" style="display: none; color: #3a6ea5; font-size: 14px; margin-bottom: 10px;">
+                                        <i class="fa fa-reply"></i> 
+                                        Replying to <span id="reply-to-name"></span>
+                                        <button type="button" id="cancel-reply" class="cancel-reply" style="display: none;">
+                                            <i class="fa fa-times"></i> Cancel
+                                        </button>
+                                    </div>
+                                </div>
                                 
                                 <div class="col-lg-12">
                                     <fieldset>
-                                        <textarea name="context" rows="6" id="message" placeholder="Type your comment" required=""></textarea>
+                                        <textarea name="context" rows="6" id="message" placeholder="Type your comment..." required=""></textarea>
                                     </fieldset>
                                 </div>
                                 <div class="col-lg-12">
                                     <fieldset>
-                                        <button type="submit" id="form-submit" class="main-button">Submit</button>
+                                        <button type="submit" id="form-submit" class="main-button">
+                                            <i class="fa fa-paper-plane"></i> Submit
+                                        </button>
                                     </fieldset>
                                 </div>
                             </div>

@@ -1,0 +1,31 @@
+<!-- blog_app/templates/blog_app/includes/comment.html -->
+{% load static %}
+<li class="comment-item">
+    <div class="author-thumb">
+        {% if comment.authur.profile.image %}
+            <img src="{{ comment.authur.profile.image.url }}" alt="">
+        {% else %}
+            <img src="{% static 'blog_app/images/prof.jpg' %}" alt="Default Profile Image">
+        {% endif %}
+    </div>
+    <div class="right-content">
+        <h4>{{ comment.authur }}<span>{{ comment.create_at|date:"Y-m-d H:i" }}</span></h4>
+        <p>{{ comment.context }}</p>
+        
+        <!-- دکمه ریپلای -->
+        {% if request.user.is_authenticated %}
+            <button class="reply-btn" data-comment-id="{{ comment.id }}">
+                <i class="fa fa-reply"></i> Reply
+            </button>
+        {% endif %}
+        
+        <!-- نمایش ریپلای‌های این کامنت به صورت بازگشتی -->
+        {% if comment.replies.all %}
+            <ul class="replies-list">
+                {% for reply in comment.replies.all %}
+                    {% include 'includes/comment.html' with comment=reply %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</li>

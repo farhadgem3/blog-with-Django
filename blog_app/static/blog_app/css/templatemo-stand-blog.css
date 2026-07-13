@@ -576,7 +576,7 @@ ul.page-numbers li a:hover {
 }
 
 .blog-posts .comments ul li.replied {
-	padding-left: 130px;
+	padding-left: 20px;
 }
 
 .blog-posts .comments ul li:last-child {
@@ -591,12 +591,12 @@ ul.page-numbers li a:hover {
 }
 
 .blog-posts .comments ul li .author-thumb img {
-	max-width: 100px;
+	max-width: 20px;
 	display: inline;
 }
 
 .blog-posts .comments ul li .right-content {
-	margin-left: 130px;
+	margin-left: 20px;
 }
 
 .blog-posts .comments ul li .right-content h4 {

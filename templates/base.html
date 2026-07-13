@@ -49,24 +49,56 @@
     }
 
     // وقتی دکمه ریپلای کلیک شود
-    document.querySelectorAll('.reply-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            const commentId = this.getAttribute('data-comment-id');
-            const commentAuthor = this.closest('.right-content').querySelector('h4').childNodes[0].textContent.trim();
-            
-            // مقدار parent_id را تنظیم کنید
-            document.getElementById('parent_id').value = commentId;
-            
-            // فوکوس به textarea و اضافه کردن mention
-            const textarea = document.getElementById('message');
-            textarea.value = `@${commentAuthor} `;
-            textarea.focus();
-            
-            // اسکرول به فرم
-            document.getElementById('comment').scrollIntoView({ behavior: 'smooth' });
+    // مدیریت کلیک روی دکمه‌های ریپلای
+    document.addEventListener('DOMContentLoaded', function() {
+        // پیدا کردن همه دکمه‌های ریپلای
+        document.querySelectorAll('.reply-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const commentId = this.getAttribute('data-comment-id');
+                const commentItem = this.closest('.comment-item');
+                const authorName = commentItem.querySelector('h4').childNodes[0].textContent.trim();
+                
+                // تنظیم parent_id
+                document.getElementById('parent_id').value = commentId;
+                
+                // تنظیم placeholder و فوکوس
+                const textarea = document.getElementById('message');
+                const replyLabel = document.getElementById('reply-label');
+                
+                if (replyLabel) {
+                    replyLabel.textContent = `Replying to @${authorName}`;
+                    replyLabel.style.display = 'block';
+                }
+                
+                // اضافه کردن دکمه Cancel
+                const cancelBtn = document.getElementById('cancel-reply');
+                if (cancelBtn) {
+                    cancelBtn.style.display = 'inline-block';
+                }
+                
+                textarea.value = `@${authorName} `;
+                textarea.focus();
+                
+                // اسکرول به فرم
+                document.getElementById('comment-form').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            });
         });
+        
+        // دکمه Cancel Reply
+        const cancelBtn = document.getElementById('cancel-reply');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', function() {
+                document.getElementById('parent_id').value = '';
+                document.getElementById('message').value = '';
+                document.getElementById('reply-label').style.display = 'none';
+                this.style.display = 'none';
+                document.getElementById('message').placeholder = 'Type your comment...';
+            });
+        }
     });
-    
     // هنگام ارسال فرم، اگر parent_id خالی بود، مقدار آن None می‌شود
     document.getElementById('comment').addEventListener('submit', function() {
         const parentId = document.getElementById('parent_id').value;
